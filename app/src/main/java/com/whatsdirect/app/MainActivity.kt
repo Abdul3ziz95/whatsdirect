@@ -28,6 +28,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView
     private val PERM_REQ = 7001
 
+    // الرابط العام للتطبيق — يُستخدم عند المشاركة من داخل APK
+    private val PUBLIC_URL = "https://abdul3ziz95.github.io/whatsdirect/"
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -145,6 +148,24 @@ class MainActivity : AppCompatActivity() {
                     Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:$packageName")
                 ))
+            }
+        }
+
+        // مشاركة التطبيق عبر نافذة المشاركة النظامية — تعمل على كل الشركات
+        @JavascriptInterface
+        fun shareApp(link: String?) {
+            val url = if (link.isNullOrBlank()) PUBLIC_URL else link
+            runOnUiThread {
+                try {
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, url)
+                    }
+                    // عنوان null = تستخدم النظام عنوانه المترجم حسب لغة الجهاز
+                    startActivity(Intent.createChooser(send, null))
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(this@MainActivity, "لا يوجد تطبيق للمشاركة", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
