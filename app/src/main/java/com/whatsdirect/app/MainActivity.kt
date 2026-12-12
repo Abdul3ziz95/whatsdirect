@@ -79,31 +79,40 @@ class MainActivity : AppCompatActivity() {
 
     private fun readCallLog(limit: Int): String {
         if (!hasPerm()) return "{\"error\":\"denied\"}"
-        val arr = JSONArray()
-        val cols = arrayOf(
-            CallLog.Calls.NUMBER, CallLog.Calls.CACHED_NAME,
-            CallLog.Calls.TYPE, CallLog.Calls.DATE, CallLog.Calls.DURATION
-        )
-        contentResolver.query(
-            CallLog.Calls.CONTENT_URI, cols, null, null,
-            "${CallLog.Calls.DATE} DESC LIMIT $limit"
-        )?.use { c ->
-            val iN = c.getColumnIndex(CallLog.Calls.NUMBER)
-            val iName = c.getColumnIndex(CallLog.Calls.CACHED_NAME)
-            val iT = c.getColumnIndex(CallLog.Calls.TYPE)
-            val iD = c.getColumnIndex(CallLog.Calls.DATE)
-            val iDur = c.getColumnIndex(CallLog.Calls.DURATION)
-            while (c.moveToNext()) {
-                arr.put(JSONObject().apply {
-                    put("n", c.getString(iN) ?: "")
-                    put("name", c.getString(iName) ?: "")
-                    put("t", c.getInt(iT))
-                    put("d", c.getLong(iD))
-                    put("dur", c.getLong(iDur))
-                })
+        return try {
+            val arr = JSONArray()
+            val cols = arrayOf(
+                CallLog.Calls.NUMBER, CallLog.Calls.CACHED_NAME,
+                CallLog.Calls.TYPE, CallLog.Calls.DATE, CallLog.Calls.DURATION
+            )
+            // بدون LIMIT في الترتيب — بعض الأجهزة (هواوي وغيرها) ترفضه وترمي استثناءً
+            contentResolver.query(
+                CallLog.Calls.CONTENT_URI, cols, null, null,
+                "${CallLog.Calls.DATE} DESC"
+            )?.use { c ->
+                val iN = c.getColumnIndex(CallLog.Calls.NUMBER)
+                val iName = c.getColumnIndex(CallLog.Calls.CACHED_NAME)
+                val iT = c.getColumnIndex(CallLog.Calls.TYPE)
+                val iD = c.getColumnIndex(CallLog.Calls.DATE)
+                val iDur = c.getColumnIndex(CallLog.Calls.DURATION)
+                var count = 0
+                while (c.moveToNext() && count < limit) {
+                    arr.put(JSONObject().apply {
+                        put("n", c.getString(iN) ?: "")
+                        put("name", c.getString(iName) ?: "")
+                        put("t", c.getInt(iT))
+                        put("d", c.getLong(iD))
+                        put("dur", c.getLong(iDur))
+                    })
+                    count++
+                }
             }
+            arr.toString()
+        } catch (e: SecurityException) {
+            "{\"error\":\"denied\"}"
+        } catch (e: Exception) {
+            "{\"error\":\"read\"}"
         }
-        return arr.toString()
     }
 
     inner class Bridge {
