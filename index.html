@@ -9,9 +9,11 @@
 <meta name="apple-mobile-web-app-title" content="واتس مباشر">
 <title>واتس مباشر</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.svg">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="lang.js"></script>
+<script>if(window.Lang&&Lang.get()==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.setAttribute('data-lang','en')}</script>
 <style>
 :root{
   --primary:#25D366;--primary-dark:#128C7E;--darkest:#075E54;
@@ -71,7 +73,6 @@ textarea:focus{outline:none;border-color:var(--primary)}
   border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
   box-shadow:0 4px 14px rgba(37,211,102,.35);transition:transform .15s}
 .send-btn:active{transform:scale(.97)}
-.hint{font-size:11.5px;color:var(--text2);text-align:center;margin-top:10px}
 
 .bottomnav{position:fixed;bottom:0;right:0;left:0;z-index:20;background:var(--card);border-top:1px solid var(--border);
   display:flex;padding-bottom:env(safe-area-inset-bottom);height:calc(var(--nav-h) + env(safe-area-inset-bottom))}
@@ -204,16 +205,27 @@ textarea:focus{outline:none;border-color:var(--primary)}
 .install-banner .t{flex:1;font-weight:500}
 .install-banner button{background:#fff;color:var(--darkest);border:none;padding:7px 14px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
 .install-banner .x{background:none;color:#fff;font-size:19px;padding:2px 6px}
+
+/* ===== الإنجليزية (LTR) ===== */
+html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] input,html[data-lang=en] textarea{font-family:'Inter',-apple-system,'Segoe UI',sans-serif}
+html[data-lang=en] .appbar h1,html[data-lang=en] .page-head h2{padding-right:0;padding-left:6px}
+html[data-lang=en] .drawer{right:auto;left:0;transform:translateX(-105%);box-shadow:4px 0 24px rgba(0,0,0,.2)}
+html[data-lang=en] .drawer.open{transform:none}
+html[data-lang=en] .d-item,html[data-lang=en] .country-tile,html[data-lang=en] .c-row{text-align:left}
+html[data-lang=en] .call-num{text-align:left}
+html[data-lang=en] .char-count{left:auto;right:10px}
+html[data-lang=en] .badge{right:auto;left:calc(50% - 30px)}
+html[data-lang=en] .country-tile svg,html[data-lang=en] [data-back] svg{transform:scaleX(-1)}
 </style>
 </head>
 <body>
 
 <header class="appbar">
-  <button class="icon-btn" id="menuBtn" aria-label="القائمة">
+  <button class="icon-btn" id="menuBtn" aria-label="القائمة" data-i18n-aria="menu">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
   </button>
-  <h1 id="appTitle">واتس مباشر</h1>
-  <button class="icon-btn" id="refreshBtn" aria-label="تحديث السجل">
+  <h1 id="appTitle" data-i18n="appName">واتس مباشر</h1>
+  <button class="icon-btn" id="refreshBtn" aria-label="تحديث السجل" data-i18n-aria="refreshLog">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
   </button>
 </header>
@@ -221,12 +233,12 @@ textarea:focus{outline:none;border-color:var(--primary)}
 <div class="content" id="content">
   <section class="view active" id="viewCompose">
     <div class="install-banner" id="installBanner">
-      <span style="font-size:20px">📲</span><span class="t">ثبّت التطبيق على شاشتك الرئيسية</span>
-      <button id="installBtn">تثبيت</button><button class="x" id="closeInstall">×</button>
+      <span style="font-size:20px">📲</span><span class="t" data-i18n="installBanner">ثبّت التطبيق على شاشتك الرئيسية</span>
+      <button id="installBtn" data-i18n="install">تثبيت</button><button class="x" id="closeInstall">×</button>
     </div>
     <div class="card">
       <div class="field">
-        <label>الدولة</label>
+        <label data-i18n="country">الدولة</label>
         <button type="button" class="country-tile" id="countryTile">
           <span class="flag" id="tileFlag">🇸🇦</span>
           <span class="name" id="tileName">السعودية</span>
@@ -235,16 +247,16 @@ textarea:focus{outline:none;border-color:var(--primary)}
         </button>
       </div>
       <div class="field">
-        <label for="phone">رقم الهاتف (المفتاح قابل للتعديل)</label>
+        <label for="phone" data-i18n="phoneLabel">رقم الهاتف (المفتاح قابل للتعديل)</label>
         <div class="phone-row">
           <div class="code-wrap"><span class="plus">+</span>
-            <input type="tel" id="dialCode" value="966" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="مفتاح الدولة">
+            <input type="tel" id="dialCode" value="966" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="مفتاح الدولة" data-i18n-aria="dialAria">
           </div>
-          <input type="tel" class="phone" id="phone" placeholder="5XXXXXXXX" inputmode="numeric" autocomplete="off">
+          <input type="tel" class="phone" id="phone" placeholder="5XXXXXXXX" data-i18n-ph="phonePh" inputmode="numeric" autocomplete="off">
         </div>
       </div>
       <div class="field">
-        <label for="message">الرسالة (اختياري)</label>
+        <label for="message" data-i18n="messageLabel">الرسالة (اختياري)</label>
         <div class="msg-wrap">
           <textarea id="message" maxlength="4000">السلام عليكم</textarea>
           <span class="char-count" id="charCount"></span>
@@ -252,18 +264,17 @@ textarea:focus{outline:none;border-color:var(--primary)}
       </div>
       <button class="send-btn" id="sendBtn">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.83 0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.21.89 2.37 1 2.53.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z"/></svg>
-        إرسال عبر واتساب
+        <span data-i18n="send">إرسال عبر واتساب</span>
       </button>
-      <div class="hint">إذا كان واتساب وواتساب أعمال مثبتين معاً، سيخيّرك النظام بينهما عند الإرسال</div>
     </div>
   </section>
 
   <section class="view" id="viewCalls">
     <div class="chips" id="chips">
-      <button class="chip active" data-f="all">الكل</button>
-      <button class="chip" data-f="in">واردة</button>
-      <button class="chip" data-f="out">صادرة</button>
-      <button class="chip" data-f="miss">فائتة</button>
+      <button class="chip active" data-f="all" data-i18n="chipAll">الكل</button>
+      <button class="chip" data-f="in" data-i18n="chipIn">واردة</button>
+      <button class="chip" data-f="out" data-i18n="chipOut">صادرة</button>
+      <button class="chip" data-f="miss" data-i18n="chipMiss">فائتة</button>
     </div>
     <div id="callsState"></div>
     <div id="callsList"></div>
@@ -273,67 +284,77 @@ textarea:focus{outline:none;border-color:var(--primary)}
 <nav class="bottomnav">
   <button class="nav-btn active" id="navCompose">
     <span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></span>
-    مراسلة
+    <span data-i18n="navCompose">مراسلة</span>
   </button>
   <button class="nav-btn" id="navCalls">
     <span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
     <span class="badge" id="missedBadge"></span>
-    سجل المكالمات
+    <span data-i18n="navCalls">سجل المكالمات</span>
   </button>
 </nav>
 
 <!-- ===== القائمة الجانبية ===== -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="القائمة الجانبية">
+<aside class="drawer" id="drawer" aria-label="القائمة الجانبية" data-i18n-aria="sideMenu">
   <div class="drawer-head">
     <div class="d-logo">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.83 0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.21.89 2.37 1 2.53.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z"/></svg>
     </div>
     <div>
-      <div class="d-name">واتس مباشر</div>
-      <div class="d-sub">الإصدار 4.0</div>
+      <div class="d-name" data-i18n="appName">واتس مباشر</div>
+      <div class="d-sub" id="drawerVer">الإصدار 4.2</div>
     </div>
   </div>
   <nav class="drawer-menu">
     <button class="d-item" id="menuInstall">
       <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></span>
-      <span class="d-txt">تثبيت التطبيق</span>
+      <span class="d-txt" data-i18n="menuInstall">تثبيت التطبيق</span>
       <span class="d-badge">APK</span>
     </button>
     <div class="d-sep"></div>
     <button class="d-item" id="menuAbout">
       <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span>
-      <span class="d-txt">حول التطبيق</span>
+      <span class="d-txt" data-i18n="menuAbout">حول التطبيق</span>
     </button>
     <button class="d-item" id="menuPrivacy">
       <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></span>
-      <span class="d-txt">سياسة الخصوصية</span>
+      <span class="d-txt" data-i18n="menuPrivacy">سياسة الخصوصية</span>
     </button>
     <button class="d-item" id="menuFaq">
       <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 1 0-4 0H8a4 4 0 1 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg></span>
-      <span class="d-txt">الأسئلة الشائعة</span>
+      <span class="d-txt" data-i18n="menuFaq">الأسئلة الشائعة</span>
+    </button>
+    <div class="d-sep"></div>
+    <button class="d-item" id="menuShare">
+      <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 1 0 0 6c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg></span>
+      <span class="d-txt" data-i18n="menuShare">مشاركة التطبيق</span>
+    </button>
+    <button class="d-item" id="menuLang">
+      <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.93 9h-3.02a15.7 15.7 0 0 0-1.2-5.02A8.02 8.02 0 0 1 19.93 11zM12 4.04c.83 1.2 1.64 3.11 1.9 6.96h-3.8c.26-3.85 1.07-5.76 1.9-6.96zM4.07 13h3.02c.16 1.79.55 3.5 1.2 5.02A8.02 8.02 0 0 1 4.07 13zm3.02-2H4.07a8.02 8.02 0 0 1 4.22-5.02A15.7 15.7 0 0 0 7.09 11zM12 19.96c-.83-1.2-1.64-3.11-1.9-6.96h3.8c-.26 3.85-1.07 5.76-1.9 6.96zm3.71-1.94c.65-1.52 1.04-3.23 1.2-5.02h3.02a8.02 8.02 0 0 1-4.22 5.02z"/></svg></span>
+      <span class="d-txt" id="langLabel">English</span>
+      <span class="d-badge" id="langBadge">EN</span>
     </button>
     <div class="d-sep"></div>
     <button class="d-item" id="menuContact">
       <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12a5 5 0 0 1 5-5h4v2h-4a3 3 0 1 0 0 6h4v2h-4a5 5 0 0 1-5-5zm7-1h6v2h-6v-2zm2-4h4a5 5 0 0 1 0 10h-4v-2h4a3 3 0 1 0 0-6h-4V7z"/></svg></span>
-      <span class="d-txt">تواصل معنا</span>
+      <span class="d-txt" data-i18n="menuContact">تواصل معنا</span>
       <span class="d-badge">↗</span>
     </button>
   </nav>
-  <div class="drawer-foot">مجاني • بدون إعلانات • بدون حساب</div>
+  <div class="drawer-foot" data-i18n="footer">مجاني • بدون إعلانات • بدون حساب</div>
 </aside>
 
 <!-- ===== صفحة اختيار الدولة ===== -->
 <div class="page" id="countryPage">
   <div class="page-head">
-    <button class="icon-btn" data-back aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
-    <h2>اختر الدولة</h2>
+    <button class="icon-btn" data-back aria-label="رجوع" data-i18n-aria="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    <h2 data-i18n="chooseCountry">اختر الدولة</h2>
   </div>
   <div class="search-wrap">
     <div class="search-box">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-      <input type="search" id="cpSearch" placeholder="ابحث باسم الدولة أو المفتاح..." autocomplete="off">
-      <button class="clr" id="cpClear" aria-label="مسح">×</button>
+      <input type="search" id="cpSearch" placeholder="ابحث باسم الدولة أو المفتاح..." data-i18n-ph="searchPh" autocomplete="off">
+      <button class="clr" id="cpClear" aria-label="مسح" data-i18n-aria="clear">×</button>
     </div>
   </div>
   <div class="cp-list" id="cpList"></div>
@@ -342,28 +363,28 @@ textarea:focus{outline:none;border-color:var(--primary)}
 <!-- ===== صفحة حول التطبيق ===== -->
 <div class="page" id="aboutPage">
   <div class="page-head">
-    <button class="icon-btn" data-back aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
-    <h2>حول التطبيق</h2>
+    <button class="icon-btn" data-back aria-label="رجوع" data-i18n-aria="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    <h2 data-i18n="menuAbout">حول التطبيق</h2>
   </div>
   <div class="page-body">
     <div class="card">
       <div class="about-logo">
         <svg width="42" height="42" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.83 0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.21.89 2.37 1 2.53.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z"/></svg>
       </div>
-      <div class="about-name">واتس مباشر</div>
-      <div class="about-ver">الإصدار 4.0</div>
-      <p>راسل أي رقم على واتساب فوراً — دون حفظه في جهات الاتصال. أدخل الرقم، اكتب رسالتك، وأرسل.</p>
+      <div class="about-name" data-i18n="appName">واتس مباشر</div>
+      <div class="about-ver" id="aboutVer">الإصدار 4.2</div>
+      <p data-i18n="aboutLead">راسل أي رقم على واتساب فوراً — دون حفظه في جهات الاتصال. أدخل الرقم، اكتب رسالتك، وأرسل.</p>
       <ul>
-        <li>💬 مراسلة مباشرة بدون حفظ الأرقام</li>
-        <li>🌍 كل دول العالم مع بحث ذكي بالعربي</li>
-        <li>📞 سجل المكالمات مع زر واتساب لكل رقم (نسخة أندرويد)</li>
-        <li>📴 يعمل دون إنترنت</li>
-        <li>🔒 خصوصية تامة — بياناتك على جهازك فقط</li>
+        <li data-i18n="f1">💬 مراسلة مباشرة بدون حفظ الأرقام</li>
+        <li data-i18n="f2">🌍 كل دول العالم مع بحث ذكي بالعربي</li>
+        <li data-i18n="f3">📞 سجل المكالمات مع زر واتساب لكل رقم (نسخة أندرويد)</li>
+        <li data-i18n="f4">📴 يعمل دون إنترنت</li>
+        <li data-i18n="f5">🔒 خصوصية تامة — بياناتك على جهازك فقط</li>
       </ul>
       <div class="tag-row">
-        <span class="tag">مجاني 100%</span><span class="tag">بدون إعلانات</span><span class="tag">بدون حساب</span>
+        <span class="tag" data-i18n="tagFree">مجاني 100%</span><span class="tag" data-i18n="tagNoAds">بدون إعلانات</span><span class="tag" data-i18n="tagNoAccount">بدون حساب</span>
       </div>
-      <button class="link-btn" id="aboutContact">تواصل مع المطوّر ↗</button>
+      <button class="link-btn" id="aboutContact" data-i18n="contactDev">تواصل مع المطوّر ↗</button>
     </div>
   </div>
 </div>
@@ -371,21 +392,21 @@ textarea:focus{outline:none;border-color:var(--primary)}
 <!-- ===== صفحة سياسة الخصوصية ===== -->
 <div class="page" id="privacyPage">
   <div class="page-head">
-    <button class="icon-btn" data-back aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
-    <h2>سياسة الخصوصية</h2>
+    <button class="icon-btn" data-back aria-label="رجوع" data-i18n-aria="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    <h2 data-i18n="menuPrivacy">سياسة الخصوصية</h2>
   </div>
   <div class="page-body">
     <div class="card">
-      <h3>خصوصيتك أولاً 🔒</h3>
-      <p style="font-size:12px">آخر تحديث: ديسمبر 2026</p>
+      <h3 data-i18n="privacyHead">خصوصيتك أولاً 🔒</h3>
+      <p style="font-size:12px" data-i18n="privacyUpdated">آخر تحديث: ديسمبر 2026</p>
       <ul>
-        <li>📱 <b>بياناتك على جهازك:</b> الإعدادات تُحفظ محلياً فقط ولا تُرسل إلى أي خادم.</li>
-        <li>👤 <b>بدون حسابات:</b> لا بريد، لا تسجيل، لا اشتراك.</li>
-        <li>📞 <b>سجل المكالمات (نسخة أندرويد):</b> يُقرأ لحظياً من نظام هاتفك بعد موافقتك، يُعرض أمامك فقط ولا يُخزَّن ولا يُشارك مع أي جهة.</li>
-        <li>📇 <b>جهات الاتصال لا تُلمس:</b> لا تُحفظ أرقام في دليل الهاتف ولا تُقرأ جهات اتصالك.</li>
-        <li>✉️ <b>الإرسال بيدك:</b> يفتح واتساب والرسالة جاهزة، وأنت من يؤكد الإرسال.</li>
-        <li>🔗 <b>روابط خارجية:</b> زر «تواصل معنا» يفتح صفحة المطوّر في المتصفح.</li>
-        <li>🚫 <b>صفر تتبع:</b> لا إعلانات، لا أدوات تحليل، لا ملفات تعريف ارتباط.</li>
+        <li data-i18n-html="p1">📱 <b>بياناتك على جهازك:</b> الإعدادات تُحفظ محلياً فقط ولا تُرسل إلى أي خادم.</li>
+        <li data-i18n-html="p2">👤 <b>بدون حسابات:</b> لا بريد، لا تسجيل، لا اشتراك.</li>
+        <li data-i18n-html="p3">📞 <b>سجل المكالمات (نسخة أندرويد):</b> يُقرأ لحظياً من نظام هاتفك بعد موافقتك، يُعرض أمامك فقط ولا يُخزَّن ولا يُشارك مع أي جهة.</li>
+        <li data-i18n-html="p4">📇 <b>جهات الاتصال لا تُلمس:</b> لا تُحفظ أرقام في دليل الهاتف ولا تُقرأ جهات اتصالك.</li>
+        <li data-i18n-html="p5">✉️ <b>الإرسال بيدك:</b> يفتح واتساب والرسالة جاهزة، وأنت من يؤكد الإرسال.</li>
+        <li data-i18n-html="p6">🔗 <b>روابط خارجية:</b> زر «تواصل معنا» يفتح صفحة المطوّر في المتصفح.</li>
+        <li data-i18n-html="p7">🚫 <b>صفر تتبع:</b> لا إعلانات، لا أدوات تحليل، لا ملفات تعريف ارتباط.</li>
       </ul>
     </div>
   </div>
@@ -394,18 +415,18 @@ textarea:focus{outline:none;border-color:var(--primary)}
 <!-- ===== صفحة الأسئلة الشائعة ===== -->
 <div class="page" id="faqPage">
   <div class="page-head">
-    <button class="icon-btn" data-back aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
-    <h2>الأسئلة الشائعة</h2>
+    <button class="icon-btn" data-back aria-label="رجوع" data-i18n-aria="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    <h2 data-i18n="menuFaq">الأسئلة الشائعة</h2>
   </div>
   <div class="page-body">
-    <details class="faq"><summary>هل التطبيق مجاني فعلاً؟</summary><div class="a">نعم، مجاني بالكامل — بدون إعلانات، بدون اشتراكات، وبدون حساب.</div></details>
-    <details class="faq"><summary>لماذا لا يعمل سجل المكالمات في المتصفح؟</summary><div class="a">المتصفحات تمنع الوصول إلى سجل المكالمات لأسباب خصوصية. ثبّت تطبيق APK لتفعيل الميزة (أندرويد فقط).</div></details>
-    <details class="faq"><summary>كيف أثبّت ملف APK؟</summary><div class="a">نزّله من زر «تثبيت التطبيق»، افتح الملف، واسمح بالتثبيت من مصادر غير معروفة عند الطلب. ثوانٍ وينتهي.</div></details>
-    <details class="faq"><summary>هل تُحفظ الأرقام في جهات الاتصال؟</summary><div class="a">لا. التطبيق لا يكتب في دليل الهاتف إطلاقاً — وهذا هدفه الأساسي.</div></details>
-    <details class="faq"><summary>هل تُرسل الرسائل تلقائياً؟</summary><div class="a">لا. يفتح واتساب والرسالة جاهزة، وأنت تضغط إرسال بنفسك.</div></details>
-    <details class="faq"><summary>واتساب أم واتساب أعمال؟</summary><div class="a">إذا كان التطبيقان مثبتين معاً، سيخيّرك النظام بينهما عند كل إرسال.</div></details>
-    <details class="faq"><summary>هل يعمل على آيفون؟</summary><div class="a">نسخة الويب تعمل كاملة على Safari — أضفها للشاشة الرئيسية. سجل المكالمات غير متاح على iOS لأي تطبيق.</div></details>
-    <details class="faq"><summary>كيف أحدّث التطبيق؟</summary><div class="a">نزّل أحدث APK وثبّته فوق القديم مباشرة — التوقيع ثابت وبياناتك تبقى كما هي.</div></details>
+    <details class="faq"><summary data-i18n="q1">هل التطبيق مجاني فعلاً؟</summary><div class="a" data-i18n="a1">نعم، مجاني بالكامل — بدون إعلانات، بدون اشتراكات، وبدون حساب.</div></details>
+    <details class="faq"><summary data-i18n="q2">لماذا لا يعمل سجل المكالمات في المتصفح؟</summary><div class="a" data-i18n="a2">المتصفحات تمنع الوصول إلى سجل المكالمات لأسباب خصوصية. ثبّت تطبيق APK لتفعيل الميزة (أندرويد فقط).</div></details>
+    <details class="faq"><summary data-i18n="q3">كيف أثبّت ملف APK؟</summary><div class="a" data-i18n="a3">نزّله من زر «تثبيت التطبيق»، افتح الملف، واسمح بالتثبيت من مصادر غير معروفة عند الطلب. ثوانٍ وينتهي.</div></details>
+    <details class="faq"><summary data-i18n="q4">هل تُحفظ الأرقام في جهات الاتصال؟</summary><div class="a" data-i18n="a4">لا. التطبيق لا يكتب في دليل الهاتف إطلاقاً — وهذا هدفه الأساسي.</div></details>
+    <details class="faq"><summary data-i18n="q5">هل تُرسل الرسائل تلقائياً؟</summary><div class="a" data-i18n="a5">لا. يفتح واتساب والرسالة جاهزة، وأنت تضغط إرسال بنفسك.</div></details>
+    <details class="faq"><summary data-i18n="q6">واتساب أم واتساب أعمال؟</summary><div class="a" data-i18n="a6">إذا كان التطبيقان مثبتين معاً، سيخيّرك النظام بينهما عند كل إرسال.</div></details>
+    <details class="faq"><summary data-i18n="q7">هل يعمل على آيفون؟</summary><div class="a" data-i18n="a7">نسخة الويب تعمل كاملة على Safari — أضفها للشاشة الرئيسية. سجل المكالمات غير متاح على iOS لأي تطبيق.</div></details>
+    <details class="faq"><summary data-i18n="q8">كيف أحدّث التطبيق؟</summary><div class="a" data-i18n="a8">نزّل أحدث APK وثبّته فوق القديم مباشرة — التوقيع ثابت وبياناتك تبقى كما هي.</div></details>
   </div>
 </div>
 
@@ -415,6 +436,7 @@ textarea:focus{outline:none;border-color:var(--primary)}
 /* ===== إعدادات سريعة (عدّل هنا فقط) ===== */
 const APK_URL='https://github.com/abdul3ziz95/whatsdirect/releases/latest/download/whatsdirect.apk';
 const CONTACT_URL='https://linktr.ee/abdul3ziz95';
+const PUBLIC_URL='https://abdul3ziz95.github.io/whatsdirect/';
 
 /* ===== بيانات الدول ===== */
 const RAW=[["AF","أفغانستان","93"],["AX","جزر أولاند","358"],["AL","ألبانيا","355"],["DZ","الجزائر","213"],["AS","ساموا الأمريكية","1684"],["AD","أندورا","376"],["AO","أنغولا","244"],["AI","أنغويلا","1264"],["AQ","القارة القطبية الجنوبية","672"],["AG","أنتيغوا وباربودا","1268"],["AR","الأرجنتين","54"],["AM","أرمينيا","374"],["AW","أروبا","297"],["AU","أستراليا","61"],["AT","النمسا","43"],["AZ","أذربيجان","994"],["BS","جزر البهاما","1242"],["BH","البحرين","973"],["BD","بنغلاديش","880"],["BB","بربادوس","1246"],["BY","بيلاروسيا","375"],["BE","بلجيكا","32"],["BZ","بليز","501"],["BJ","بنين","229"],["BM","برمودا","1441"],["BT","بوتان","975"],["BO","بوليفيا","591"],["BQ","بونير","599"],["BA","البوسنة والهرسك","387"],["BW","بوتسوانا","267"],["BR","البرازيل","55"],["IO","إقليم المحيط الهندي البريطاني","246"],["VG","جزر العذراء البريطانية","1284"],["BN","بروناي","673"],["BG","بلغاريا","359"],["BF","بوركينا فاسو","226"],["BI","بوروندي","257"],["KH","كمبوديا","855"],["CM","الكاميرون","237"],["CA","كندا","1"],["CV","الرأس الأخضر","238"],["KY","جزر كايمان","1345"],["CF","أفريقيا الوسطى","236"],["TD","تشاد","235"],["CL","تشيلي","56"],["CN","الصين","86"],["CX","جزيرة كريسماس","61"],["CC","جزر كوكوس","61"],["CO","كولومبيا","57"],["KM","جزر القمر","269"],["CG","الكونغو","242"],["CD","الكونغو الديمقراطية","243"],["CK","جزر كوك","682"],["CR","كوستاريكا","506"],["HR","كرواتيا","385"],["CU","كوبا","53"],["CW","كوراساو","599"],["CY","قبرص","357"],["CZ","التشيك","420"],["DK","الدنمارك","45"],["DJ","جيبوتي","253"],["DM","دومينيكا","1767"],["DO","جمهورية الدومينيكان","1809"],["EC","الإكوادور","593"],["EG","مصر","20"],["SV","السلفادور","503"],["GQ","غينيا الاستوائية","240"],["ER","إريتريا","291"],["EE","إستونيا","372"],["SZ","إسواتيني","268"],["ET","إثيوبيا","251"],["FK","جزر فوكلاند","500"],["FO","جزر فارو","298"],["FJ","فيجي","679"],["FI","فنلندا","358"],["FR","فرنسا","33"],["GF","غويانا الفرنسية","594"],["PF","بولينيزيا الفرنسية","689"],["GA","الغابون","241"],["GM","غامبيا","220"],["GE","جورجيا","995"],["DE","ألمانيا","49"],["GH","غانا","233"],["GI","جبل طارق","350"],["GR","اليونان","30"],["GL","غرينلاند","299"],["GD","غرينادا","1473"],["GP","غوادلوب","590"],["GU","غوام","1671"],["GT","غواتيمالا","502"],["GG","غيرنسي","44"],["GN","غينيا","224"],["GW","غينيا بيساو","245"],["GY","غيانا","592"],["HT","هايتي","509"],["HN","هندوراس","504"],["HK","هونغ كونغ","852"],["HU","المجر","36"],["IS","آيسلندا","354"],["IN","الهند","91"],["ID","إندونيسيا","62"],["IR","إيران","98"],["IQ","العراق","964"],["IE","أيرلندا","353"],["IM","جزيرة مان","44"],["IL","إسرائيل","972"],["IT","إيطاليا","39"],["CI","ساحل العاج","225"],["JM","جامايكا","1876"],["JP","اليابان","81"],["JE","جيرسي","44"],["JO","الأردن","962"],["KZ","كازاخستان","7"],["KE","كينيا","254"],["KI","كيريباتي","686"],["XK","كوسوفو","383"],["KW","الكويت","965"],["KG","قيرغيزستان","996"],["LA","لاوس","856"],["LV","لاتفيا","371"],["LB","لبنان","961"],["LS","ليسوتو","266"],["LR","ليبيريا","231"],["LY","ليبيا","218"],["LI","ليختنشتاين","423"],["LT","ليتوانيا","370"],["LU","لوكسمبورغ","352"],["MO","ماكاو","853"],["MK","مقدونيا الشمالية","389"],["MG","مدغشقر","261"],["MW","ملاوي","265"],["MY","ماليزيا","60"],["MV","جزر المالديف","960"],["ML","مالي","223"],["MT","مالطا","356"],["MH","جزر مارشال","692"],["MQ","مارتينيك","596"],["MR","موريتانيا","222"],["MU","موريشيوس","230"],["YT","مايوت","262"],["MX","المكسيك","52"],["FM","ميكرونيزيا","691"],["MD","مولدوفا","373"],["MC","موناكو","377"],["MN","منغوليا","976"],["ME","الجبل الأسود","382"],["MS","مونتسيرات","1664"],["MA","المغرب","212"],["MZ","موزمبيق","258"],["MM","ميانمار","95"],["NA","ناميبيا","264"],["NR","ناورو","674"],["NP","نيبال","977"],["NL","هولندا","31"],["NC","كاليدونيا الجديدة","687"],["NZ","نيوزيلندا","64"],["NI","نيكاراغوا","505"],["NE","النيجر","227"],["NG","نيجيريا","234"],["NU","نيوي","683"],["NF","جزيرة نورفولك","672"],["KP","كوريا الشمالية","850"],["MP","جزر ماريانا الشمالية","1670"],["NO","النرويج","47"],["OM","عُمان","968"],["PK","باكستان","92"],["PW","بالاو","680"],["PS","فلسطين","970"],["PA","بنما","507"],["PG","بابوا غينيا الجديدة","675"],["PY","باراغواي","595"],["PE","بيرو","51"],["PH","الفلبين","63"],["PL","بولندا","48"],["PT","البرتغال","351"],["PR","بورتوريكو","1787"],["QA","قطر","974"],["RE","لا ريونيون","262"],["RO","رومانيا","40"],["RU","روسيا","7"],["RW","رواندا","250"],["BL","سان بارتيلمي","590"],["SH","سانت هيلانة","290"],["KN","سانت كيتس ونيفيس","1869"],["LC","سانت لوسيا","1758"],["MF","سانت مارتن","590"],["PM","سان بيير وميكلون","508"],["VC","سانت فنسنت وجزر غرينادين","1784"],["WS","ساموا","685"],["SM","سان مارينو","378"],["ST","ساو تومي وبرينسيب","239"],["SA","السعودية","966"],["SN","السنغال","221"],["RS","صربيا","381"],["SC","سيشل","248"],["SL","سيراليون","232"],["SG","سنغافورة","65"],["SX","سينت مارتن","1721"],["SK","سلوفاكيا","421"],["SI","سلوفينيا","386"],["SB","جزر سليمان","677"],["SO","الصومال","252"],["ZA","جنوب أفريقيا","27"],["KR","كوريا الجنوبية","82"],["SS","جنوب السودان","211"],["ES","إسبانيا","34"],["LK","سريلانكا","94"],["SD","السودان","249"],["SR","سورينام","597"],["SJ","سفالبارد","47"],["SE","السويد","46"],["CH","سويسرا","41"],["SY","سوريا","963"],["TW","تايوان","886"],["TJ","طاجيكستان","992"],["TZ","تنزانيا","255"],["TH","تايلاند","66"],["TL","تيمور الشرقية","670"],["TG","توغو","228"],["TK","توكيلاو","690"],["TO","تونغا","676"],["TT","ترينيداد وتوباغو","1868"],["TN","تونس","216"],["TR","تركيا","90"],["TM","تركمانستان","993"],["TC","جزر تركس وكايكوس","1649"],["TV","توفالو","688"],["UG","أوغندا","256"],["UA","أوكرانيا","380"],["AE","الإمارات","971"],["GB","المملكة المتحدة","44"],["US","الولايات المتحدة","1"],["UY","أوروغواي","598"],["UZ","أوزبكستان","998"],["VU","فانواتو","678"],["VA","الفاتيكان","379"],["VE","فنزويلا","58"],["VN","فيتنام","84"],["VI","جزر العذراء الأمريكية","1340"],["WF","واليس وفوتونا","681"],["EH","الصحراء الغربية","212"],["YE","اليمن","967"],["ZM","زامبيا","260"],["ZW","زيمبابوي","263"]];
@@ -423,9 +445,11 @@ const COUNTRIES=RAW.map(([iso,name,dial])=>({iso,name,dial,flag:flagOf(iso)}));
 const SA=COUNTRIES.find(c=>c.iso==='SA');
 const PREF={"1":"US","7":"RU","44":"GB","212":"MA","358":"FI","47":"NO","61":"AU","262":"RE","590":"GP","599":"CW","672":"NF"};
 const POPULAR=['SA','AE','EG','KW','QA','BH','OM','YE','JO','IQ','SY','MA'];
-const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652]/g,'').trim();
-const sortKey=n=>norm(n).replace(/^ال/,'');
-const SORTED=[...COUNTRIES].sort((a,b)=>sortKey(a.name).localeCompare(sortKey(b.name),'ar'));
+const cname=c=>Lang.countryName(c.iso,c.name);
+const norm=s=>Lang.norm(s);
+const sortKey=n=>Lang.sortKey(n);
+let SORTED=[];
+function rebuildSort(){SORTED=[...COUNTRIES].sort((a,b)=>sortKey(cname(a)).localeCompare(sortKey(cname(b)),Lang.get()==='ar'?'ar':'en'))}
 const DIALS_DESC=[...new Set(COUNTRIES.map(c=>c.dial))].sort((a,b)=>b.length-a.length);
 
 /* ===== أدوات ===== */
@@ -435,13 +459,24 @@ const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const bridge=(window.Android&&window.Android.getCallLog)?window.Android:null;
 function snack(msg,type){const s=$('snackbar');s.textContent=msg;s.className='snackbar show '+(type||'');clearTimeout(snack._t);snack._t=setTimeout(()=>s.classList.remove('show'),2600)}
-const tf=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{hour:'2-digit',minute:'2-digit'});
-const df=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+let tf,df;
+function rebuildFmt(){tf=new Intl.DateTimeFormat(Lang.locale(),{hour:'2-digit',minute:'2-digit'});df=new Intl.DateTimeFormat(Lang.locale(),{weekday:'long',day:'numeric',month:'long'})}
 function openExt(url){bridge?bridge.openExternal(url):window.open(url,'_blank')}
 function downloadApk(){
-  if(bridge){snack('أنت تستخدم التطبيق بالفعل ✓','ok');return}
-  snack('⬇️ بدأ تنزيل التطبيق...','ok');
+  if(bridge){snack(Lang.t('snackAlready'),'ok');return}
+  snack(Lang.t('snackDownload'),'ok');
   window.open(APK_URL,'_blank');
+}
+
+/* ===== مشاركة التطبيق ===== */
+function fallbackCopy(text,done){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+function shareApp(){
+  const url=bridge?PUBLIC_URL:location.href.split(/[?#]/)[0];
+  if(bridge&&bridge.shareApp){bridge.shareApp(url);return}
+  if(navigator.share){navigator.share({title:Lang.t('appName'),url:url}).catch(()=>{});return}
+  const done=()=>snack(Lang.t('snackCopied'),'ok');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>fallbackCopy(url,done))}
+  else fallbackCopy(url,done);
 }
 
 /* ===== فتح واتساب ===== */
@@ -471,9 +506,9 @@ function updateFromCode(preferIso){
   let code=$('dialCode').value.replace(/\D/g,'').replace(/^00/,'');
   $('dialCode').value=code;
   const c=findCountry(code,preferIso);
-  if(c){current=c;$('tileFlag').textContent=c.flag;$('tileName').textContent=c.name;$('tileDial').textContent='+'+c.dial}
-  else if(code){current={iso:null,name:'مفتاح مخصص',dial:code,flag:'🌍'};$('tileFlag').textContent='🌍';$('tileName').textContent='مفتاح مخصص';$('tileDial').textContent='+'+code}
-  else{current=null;$('tileFlag').textContent='🌍';$('tileName').textContent='اختر الدولة أو أدخل المفتاح';$('tileDial').textContent=''}
+  if(c){current=c;$('tileFlag').textContent=c.flag;$('tileName').textContent=cname(c);$('tileDial').textContent='+'+c.dial}
+  else if(code){current={iso:null,name:'',dial:code,flag:'🌍'};$('tileFlag').textContent='🌍';$('tileName').textContent=Lang.t('customCode');$('tileDial').textContent='+'+code}
+  else{current=null;$('tileFlag').textContent='🌍';$('tileName').textContent=Lang.t('chooseOrEnter');$('tileDial').textContent=''}
 }
 $('dialCode').addEventListener('input',()=>{updateFromCode();store('wd_code',$('dialCode').value);store('wd_iso',current&&current.iso||'')});
 
@@ -496,6 +531,8 @@ $('menuPrivacy').addEventListener('click',()=>{closeDrawer();showPage($('privacy
 $('menuFaq').addEventListener('click',()=>{closeDrawer();showPage($('faqPage'))});
 $('menuContact').addEventListener('click',()=>{closeDrawer();openExt(CONTACT_URL)});
 $('aboutContact').addEventListener('click',()=>openExt(CONTACT_URL));
+$('menuShare').addEventListener('click',()=>{closeDrawer();shareApp()});
+$('menuLang').addEventListener('click',()=>{closeDrawer();Lang.toggle()});
 
 /* ===== صفحة اختيار الدولة ===== */
 const cpSearch=$('cpSearch'),cpList=$('cpList');
@@ -509,23 +546,23 @@ function hl(name,q){
 }
 function rowHtml(c,q){
   return `<button type="button" class="c-row${current&&current.iso===c.iso?' sel':''}" data-iso="${c.iso}">
-    <span class="flag">${c.flag}</span><span class="name">${hl(c.name,q)}</span><span class="dial">+${c.dial}</span></button>`;
+    <span class="flag">${c.flag}</span><span class="name">${hl(cname(c),q)}</span><span class="dial">+${c.dial}</span></button>`;
 }
 function renderCountries(q){
   q=q.trim();
   if(q){
     const nq=norm(q),digits=q.replace(/\D/g,'');
-    const res=SORTED.filter(c=>norm(c.name).includes(nq)||(digits&&c.dial.startsWith(digits))||c.iso.toLowerCase()===nq);
+    const res=SORTED.filter(c=>norm(cname(c)).includes(nq)||(digits&&c.dial.startsWith(digits))||c.iso.toLowerCase()===nq);
     cpList.innerHTML=res.length
-      ?`<div class="res-count">${res.length} نتيجة</div>`+res.map(c=>rowHtml(c,q)).join('')
-      :`<div class="no-res"><div class="big">🔍</div>لا توجد نتائج لـ «${esc(q)}»</div>`;
+      ?`<div class="res-count">${Lang.results(res.length)}</div>`+res.map(c=>rowHtml(c,q)).join('')
+      :`<div class="no-res"><div class="big">🔍</div>${Lang.t('noResults',{q:esc(q)})}</div>`;
     return;
   }
-  let html=`<div class="pop-title">⭐ الدول الشائعة</div><div class="pop-row">`+
-    POPULAR.map(iso=>{const c=COUNTRIES.find(x=>x.iso===iso);return `<button type="button" class="pop-chip" data-iso="${c.iso}">${c.flag} ${c.name}</button>`}).join('')+`</div>`;
+  let html=`<div class="pop-title">${Lang.t('popular')}</div><div class="pop-row">`+
+    POPULAR.map(iso=>{const c=COUNTRIES.find(x=>x.iso===iso);return `<button type="button" class="pop-chip" data-iso="${c.iso}">${c.flag} ${esc(cname(c))}</button>`}).join('')+`</div>`;
   let letter='';
   for(const c of SORTED){
-    const L=sortKey(c.name)[0].toUpperCase();
+    const L=sortKey(cname(c))[0].toUpperCase();
     if(L!==letter){letter=L;html+=`<div class="sec-h">${L}</div>`}
     html+=rowHtml(c,'');
   }
@@ -550,21 +587,21 @@ function updateChar(){$('charCount').textContent=$('message').value.length+' / 4
 $('message').addEventListener('input',updateChar);
 $('sendBtn').addEventListener('click',()=>{
   const dial=$('dialCode').value.replace(/\D/g,'');
-  if(!dial){snack('⚠️ أدخل مفتاح الدولة','err');$('dialCode').focus();return}
+  if(!dial){snack(Lang.t('snackNeedCode'),'err');$('dialCode').focus();return}
   const national=$('phone').value.replace(/\D/g,'').replace(/^0+/,'');
-  if(national.length<5||national.length>14){snack('⚠️ رقم الهاتف غير صحيح','err');$('phone').focus();return}
+  if(national.length<5||national.length>14){snack(Lang.t('snackBadPhone'),'err');$('phone').focus();return}
   const full=dial+national;
-  if(full.length<8||full.length>15){snack('⚠️ الرقم الدولي غير صحيح','err');return}
+  if(full.length<8||full.length>15){snack(Lang.t('snackBadIntl'),'err');return}
   store('wd_code',dial);store('wd_iso',current&&current.iso||'');
   if(navigator.vibrate)navigator.vibrate(40);
-  snack('✓ جاري فتح واتساب...','ok');
+  snack(Lang.t('snackOpening'),'ok');
   openWhatsApp(full,$('message').value.trim());
 });
 $('phone').addEventListener('keypress',e=>{if(e.key==='Enter'){e.preventDefault();$('sendBtn').click()}});
 
 /* ===== سجل المكالمات ===== */
 let calls=[],callFilter='all',callsLoaded=false;
-const TYPE={1:{l:'واردة',c:'in'},2:{l:'صادرة',c:'out'},3:{l:'فائتة',c:'miss'},4:{l:'بريد صوتي',c:'in'},5:{l:'مرفوضة',c:'miss'},6:{l:'محظورة',c:'miss'}};
+const TYPE={1:{k:'typeIn',c:'in'},2:{k:'typeOut',c:'out'},3:{k:'typeMiss',c:'miss'},4:{k:'typeVoicemail',c:'in'},5:{k:'typeRejected',c:'miss'},6:{k:'typeBlocked',c:'miss'}};
 const ICONS={
   in:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M7 9v8h8"/></svg>',
   out:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
@@ -574,30 +611,30 @@ const WA_SVG='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path 
 function durFmt(s){if(!s)return'';const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')}
 function dayLabel(ts){
   const d=new Date(ts),now=new Date(),y=new Date(now);y.setDate(now.getDate()-1);
-  if(d.toDateString()===now.toDateString())return'اليوم';
-  if(d.toDateString()===y.toDateString())return'أمس';
+  if(d.toDateString()===now.toDateString())return Lang.t('today');
+  if(d.toDateString()===y.toDateString())return Lang.t('yesterday');
   return df.format(d);
 }
 function stateCard(html){$('callsState').innerHTML=html;$('callsList').innerHTML=''}
 function renderBrowserCard(){
   stateCard(`<div class="state-card"><div class="big">📲</div>
-  <h3>فعّل سجل المكالمات</h3>
-  <p>ثبّت تطبيق أندرويد لتظهر مكالماتك الواردة والصادرة والفائتة — مع زر واتساب لكل رقم.</p>
-  <button class="act" id="apkBtn">⬇ تثبيت التطبيق APK</button>
-  <p class="mini">أنت الآن على نسخة الويب — راسل أي رقم فوراً دون حفظه في جهات الاتصال.</p></div>`);
+  <h3>${Lang.t('bcTitle')}</h3>
+  <p>${Lang.t('bcBody')}</p>
+  <button class="act" id="apkBtn">${Lang.t('bcBtn')}</button>
+  <p class="mini">${Lang.t('bcMini')}</p></div>`);
   $('apkBtn').addEventListener('click',downloadApk);
 }
 function renderPermCard(){
-  stateCard(`<div class="state-card"><div class="big">🔐</div><h3>السماح بقراءة سجل المكالمات</h3>
-  <p>لعرض سجل مكالماتك، يحتاج التطبيق صلاحية واحدة فقط: قراءة سجل المكالمات.<br>تبقى البيانات على هاتفك ولا تُرسل لأي خادم.</p>
-  <button class="act" id="grantBtn">السماح بالوصول</button></div>`);
+  stateCard(`<div class="state-card"><div class="big">🔐</div><h3>${Lang.t('permTitle')}</h3>
+  <p>${Lang.t('permBody')}</p>
+  <button class="act" id="grantBtn">${Lang.t('permBtn')}</button></div>`);
   $('grantBtn').addEventListener('click',()=>bridge.requestCallLogPermission());
 }
 function renderDeniedCard(){
-  stateCard(`<div class="state-card"><div class="big">🚫</div><h3>تم رفض الصلاحية</h3>
-  <p>بدون صلاحية قراءة سجل المكالمات لا يمكن عرض السجل.<br>يمكنك منحها يدوياً من إعدادات التطبيق.</p>
-  <button class="act" id="retryBtn">إعادة المحاولة</button>
-  <button class="act2" id="settingsBtn">فتح الإعدادات</button></div>`);
+  stateCard(`<div class="state-card"><div class="big">🚫</div><h3>${Lang.t('deniedTitle')}</h3>
+  <p>${Lang.t('deniedBody')}</p>
+  <button class="act" id="retryBtn">${Lang.t('retry')}</button>
+  <button class="act2" id="settingsBtn">${Lang.t('settings')}</button></div>`);
   $('retryBtn').addEventListener('click',()=>bridge.requestCallLogPermission());
   $('settingsBtn').addEventListener('click',()=>bridge.openAppSettings());
 }
@@ -605,14 +642,14 @@ window.onCallLogPermissionResult=ok=>{ok?loadCalls():renderDeniedCard()};
 function loadCalls(){
   if(!bridge){renderBrowserCard();return}
   if(!bridge.hasCallLogPermission()){renderPermCard();return}
-  stateCard('<div class="state-card"><div class="spinner"></div><p>جاري قراءة سجل المكالمات...</p></div>');
+  stateCard(`<div class="state-card"><div class="spinner"></div><p>${Lang.t('reading')}</p></div>`);
   $('refreshBtn').classList.add('spin');
   setTimeout(()=>{
     try{
       const raw=JSON.parse(bridge.getCallLog(300));
       calls=raw.error?[]:raw;
       callsLoaded=true;renderCalls();
-    }catch(e){stateCard('<div class="state-card"><div class="big">⚠️</div><h3>تعذر قراءة السجل</h3></div>')}
+    }catch(e){stateCard(`<div class="state-card"><div class="big">⚠️</div><h3>${Lang.t('readError')}</h3></div>`)}
     $('refreshBtn').classList.remove('spin');
   },50);
 }
@@ -625,7 +662,7 @@ function renderCalls(){
   badge.textContent=missed>99?'99+':missed;
   badge.classList.toggle('show',missed>0);
   if(!list.length){
-    stateCard(`<div class="state-card"><div class="big">📭</div><h3>لا توجد مكالمات${f!=='all'?' في هذا التصنيف':''}</h3></div>`);
+    stateCard(`<div class="state-card"><div class="big">📭</div><h3>${Lang.t(f!=='all'?'emptyFilter':'emptyAll')}</h3></div>`);
     return;
   }
   $('callsState').innerHTML='';
@@ -635,12 +672,12 @@ function renderCalls(){
     if(dl!==day){day=dl;html+=`<div class="day-h">${day}</div>`}
     const t=TYPE[c.t]||TYPE[1];
     const name=c.name?esc(c.name):`<span class="call-num">${esc(c.n)}</span>`;
-    const meta=[`<span class="t-${t.c}">${t.l}</span>`,tf.format(new Date(c.d))];
+    const meta=[`<span class="t-${t.c}">${Lang.t(t.k)}</span>`,tf.format(new Date(c.d))];
     if(c.dur>0)meta.push(durFmt(c.dur));
     html+=`<div class="call-item" data-i="${i}">
       <div class="call-av ${t.c}">${ICONS[t.c]}</div>
       <div class="call-info"><div class="call-name">${name}</div><div class="call-meta">${meta.join(' • ')}</div></div>
-      <button class="wa-btn" data-i="${i}" aria-label="مراسلة عبر واتساب">${WA_SVG}</button>
+      <button class="wa-btn" data-i="${i}" aria-label="${Lang.t('waAria')}">${WA_SVG}</button>
     </div>`;
   });
   $('callsList').innerHTML=html;
@@ -659,7 +696,7 @@ $('callsList').addEventListener('click',e=>{
     e.stopPropagation();
     const c=list[+wa.dataset.i];if(!c)return;
     const d=callDigits(c.n);
-    if(d.length<8){snack('⚠️ رقم غير صالح للواتساب','err');return}
+    if(d.length<8){snack(Lang.t('snackBadNumber'),'err');return}
     if(navigator.vibrate)navigator.vibrate(30);
     openWhatsApp(d,'');
     return;
@@ -676,7 +713,7 @@ $('callsList').addEventListener('click',e=>{
     }else if(digits.startsWith('0')){$('phone').value=digits.slice(1)}
     else{$('phone').value=digits}
     switchTab('compose');
-    snack('✓ تم تعبئة الرقم — أضف رسالتك وأرسل','ok');
+    snack(Lang.t('snackFilled'),'ok');
   }
 });
 $('chips').addEventListener('click',e=>{
@@ -694,13 +731,31 @@ function switchTab(tab){
   $('viewCalls').classList.toggle('active',isCalls);
   $('navCompose').classList.toggle('active',!isCalls);
   $('navCalls').classList.toggle('active',isCalls);
-  $('appTitle').textContent=isCalls?'سجل المكالمات':'واتس مباشر';
+  $('appTitle').textContent=Lang.t(isCalls?'callsTitle':'appName');
   $('refreshBtn').style.display=isCalls&&bridge?'flex':'none';
   $('content').scrollTop=0;
   if(isCalls&&!callsLoaded)loadCalls();
 }
 $('navCompose').addEventListener('click',()=>switchTab('compose'));
 $('navCalls').addEventListener('click',()=>switchTab('calls'));
+
+/* ===== تبديل اللغة: إعادة رسم الأجزاء الديناميكية ===== */
+function refreshLangUI(){
+  rebuildSort();rebuildFmt();
+  $('drawerVer').textContent=Lang.t('version',{v:Lang.version});
+  $('aboutVer').textContent=Lang.t('version',{v:Lang.version});
+  $('langLabel').textContent=Lang.t('langToggle');
+  $('langBadge').textContent=Lang.otherBadge();
+  updateFromCode(current&&current.iso);
+  const msg=$('message'),other=Lang.get()==='en'?'السلام عليكم':'Hello';
+  if(msg.value.trim()===''||msg.value===other)msg.value=Lang.defaultMessage();
+  updateChar();
+  if($('countryPage').classList.contains('open'))renderCountries(cpSearch.value);
+  if(callsLoaded)renderCalls();
+  else if($('viewCalls').classList.contains('active'))loadCalls();
+  $('appTitle').textContent=Lang.t($('viewCalls').classList.contains('active')?'callsTitle':'appName');
+}
+document.addEventListener('langchange',refreshLangUI);
 
 /* ===== زر الرجوع (أندرويد) ===== */
 window.__onBack=()=>{
@@ -725,6 +780,9 @@ if(bridge){$('menuInstall').style.display='none'}
 $('dialCode').value=read('wd_code')||'966';
 updateFromCode(read('wd_iso')||'SA');
 updateChar();
+refreshLangUI();
+const scr=new URLSearchParams(location.search).get('screen');
+if(scr==='calls')switchTab('calls');else if(scr==='message')switchTab('compose');
 </script>
 </body>
 </html>
