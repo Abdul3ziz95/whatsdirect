@@ -39,10 +39,22 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: نسخ ملفات الويب داخل التطبيق
+      - name: نسخ ملفات الويب والأيقونات داخل التطبيق
         run: |
-          mkdir -p android/app/src/main/assets
-          cp index.html manifest.json service-worker.js icon.svg icon-192.svg icon-512.svg android/app/src/main/assets/
+          A=android/app/src/main/assets
+          mkdir -p "$A"
+          cp index.html manifest.json service-worker.js "$A/"
+          # ملفات اختيارية: تُنسخ عند وجودها حتى لا يفشل البناء قبل اكتمال رفعها
+          for f in lang.js icon.png icon-192.png icon-512.png icon.svg icon-192.svg icon-512.svg; do
+            if [ -f "$f" ]; then cp "$f" "$A/"; fi
+          done
+          # أيقونة أندرويد: استخدم PNG المرفوعة إن وُجدت وأزل المتجه القديم
+          if [ -f ic_launcher.png ]; then
+            mkdir -p android/app/src/main/res/drawable-nodpi
+            cp ic_launcher.png android/app/src/main/res/drawable-nodpi/ic_launcher.png
+            rm -f android/app/src/main/res/drawable/ic_launcher.xml
+          fi
+          ls "$A"
 
       - name: مفتاح التوقيع (يُنشأ مرة واحدة فقط)
         run: |
