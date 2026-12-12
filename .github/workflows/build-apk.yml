@@ -21,8 +21,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: تثبيت مكونات SDK (الأدوات مثبتة مسبقًا على الخادم)
-        run: yes | sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: تجهيز مكونات SDK (مثبتة مسبقًا على الخادم)
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then
+            SDKM="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n1)"
+          fi
+          if [ -n "$SDKM" ] && [ -x "$SDKM" ]; then
+            yes | "$SDKM" "platforms;android-35" "build-tools;35.0.0" > /dev/null || true
+          fi
+          ls "$ANDROID_HOME/platforms"
+          ls "$ANDROID_HOME/build-tools"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
