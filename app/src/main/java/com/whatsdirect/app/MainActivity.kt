@@ -72,7 +72,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // تحديث حالة مفتاح الميزة بعد العودة من شاشة إعدادات الظهور فوق التطبيقات
+        // فتح التطبيق يُلغي إشعار المراسلة السريعة وعلامة أيقونة التطبيق
+        QuickMsg.cancel(this)
+        // تحديث حالة المفتاح بعد العودة من شاشات الأذونات
         if (::web.isInitialized)
             web.evaluateJavascript("window.onAppResume && window.onAppResume()", null)
     }
@@ -131,7 +133,7 @@ class MainActivity : AppCompatActivity() {
         val json = JSONObject()
             .put("phone", CallFloatPrefs.hasPhone(this))
             .put("log", CallFloatPrefs.hasLog(this))
-            .put("overlay", CallFloatPrefs.canOverlay(this))
+            .put("notif", CallFloatPrefs.hasNotif(this))
         web.evaluateJavascript(
             "window.onCallFloatPermissionResult && window.onCallFloatPermissionResult($json)", null
         )
@@ -188,13 +190,13 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        /* ===== زر واتساب العائم ===== */
+        /* ===== المراسلة السريعة عبر الإشعارات ===== */
         @JavascriptInterface
         fun getCallFloatStatus(): String = JSONObject()
             .put("enabled", CallFloatPrefs.enabled(this@MainActivity))
             .put("phone", CallFloatPrefs.hasPhone(this@MainActivity))
             .put("log", CallFloatPrefs.hasLog(this@MainActivity))
-            .put("overlay", CallFloatPrefs.canOverlay(this@MainActivity))
+            .put("notif", CallFloatPrefs.hasNotif(this@MainActivity))
             .toString()
 
         @JavascriptInterface
@@ -210,27 +212,12 @@ class MainActivity : AppCompatActivity() {
                     need.add(android.Manifest.permission.READ_PHONE_STATE)
                 if (!CallFloatPrefs.hasLog(this@MainActivity))
                     need.add(android.Manifest.permission.READ_CALL_LOG)
+                if (Build.VERSION.SDK_INT >= 33 && !CallFloatPrefs.hasNotif(this@MainActivity))
+                    need.add(android.Manifest.permission.POST_NOTIFICATIONS)
                 if (need.isEmpty()) { notifyCallFloatPerms(); return@runOnUiThread }
                 ActivityCompat.requestPermissions(
                     this@MainActivity, need.toTypedArray(), PERM_FLOAT
                 )
-            }
-        }
-
-        @JavascriptInterface
-        fun requestOverlayPermission() {
-            if (Build.VERSION.SDK_INT < 23) return // ممنوح تلقائيًا قبل أندرويد 6
-            runOnUiThread {
-                try {
-                    startActivity(Intent(
-                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                        Uri.parse("package:$packageName")
-                    ))
-                } catch (e: Exception) {
-                    try {
-                        startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
-                    } catch (e2: Exception) {}
-                }
             }
         }
 
@@ -241,6 +228,14 @@ class MainActivity : AppCompatActivity() {
             if (d.isNotEmpty())
                 CallFloatPrefs.prefs(this@MainActivity)
                     .edit().putString(CallFloatPrefs.KEY_DIAL, d).apply()
+        }
+
+        // مزامنة لغة التطبيق مع نصوص الإشعار الأصلية
+        @JavascriptInterface
+        fun setAppLang(lang: String?) {
+            val l = if (lang == "en") "en" else "ar"
+            CallFloatPrefs.prefs(this@MainActivity)
+                .edit().putString(CallFloatPrefs.KEY_LANG, l).apply()
         }
     }
 
