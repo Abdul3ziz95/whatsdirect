@@ -206,6 +206,27 @@ textarea:focus{outline:none;border-color:var(--primary)}
 .install-banner button{background:#fff;color:var(--darkest);border:none;padding:7px 14px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
 .install-banner .x{background:none;color:#fff;font-size:19px;padding:2px 6px}
 
+/* ===== الإعدادات: زر واتساب العائم ===== */
+.cf-preview{width:64px;height:64px;border-radius:50%;margin:6px auto 14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  box-shadow:0 8px 22px rgba(37,211,102,.4);animation:cfFloat 2.6s ease-in-out infinite}
+@keyframes cfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--border)}
+.set-label{font-weight:800;font-size:14.5px}
+.switch{position:relative;width:48px;height:27px;border-radius:14px;border:none;background:var(--border);cursor:pointer;transition:background .2s;flex-shrink:0}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.switch.on{background:var(--primary)}
+.switch.on::after{transform:translateX(21px)}
+.cf-status{font-size:12.5px;font-weight:700;color:var(--primary-dark);margin:2px 0 6px}
+.perm-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--border);flex-wrap:wrap}
+.perm-name{flex:1;min-width:140px;font-size:13.5px;font-weight:600}
+.perm-state{font-size:11px;font-weight:800;padding:3px 10px;border-radius:10px}
+.perm-state.ok{background:rgba(37,211,102,.15);color:var(--primary-dark)}
+.perm-state.no{background:rgba(234,0,56,.1);color:var(--danger)}
+.perm-btn{background:none;border:1.5px solid var(--primary);color:var(--primary-dark);border-radius:10px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.perm-btn:active{background:rgba(37,211,102,.1)}
+.cf-note{font-size:12px;color:var(--text2);line-height:1.8;margin-top:12px}
+
 /* ===== الإنجليزية (LTR) ===== */
 html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] input,html[data-lang=en] textarea{font-family:'Inter',-apple-system,'Segoe UI',sans-serif}
 html[data-lang=en] .appbar h1,html[data-lang=en] .page-head h2{padding-right:0;padding-left:6px}
@@ -324,6 +345,10 @@ html[data-lang=en] .country-tile svg,html[data-lang=en] [data-back] svg{transfor
       <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 1 0-4 0H8a4 4 0 1 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg></span>
       <span class="d-txt" data-i18n="menuFaq">الأسئلة الشائعة</span>
     </button>
+    <button class="d-item" id="menuSettings">
+      <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span>
+      <span class="d-txt" data-i18n="menuSettings">الإعدادات</span>
+    </button>
     <div class="d-sep"></div>
     <button class="d-item" id="menuShare">
       <span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 1 0 0 6c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg></span>
@@ -430,6 +455,47 @@ html[data-lang=en] .country-tile svg,html[data-lang=en] [data-back] svg{transfor
   </div>
 </div>
 
+<!-- ===== صفحة الإعدادات ===== -->
+<div class="page" id="settingsPage">
+  <div class="page-head">
+    <button class="icon-btn" data-back aria-label="رجوع" data-i18n-aria="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    <h2 data-i18n="menuSettings">الإعدادات</h2>
+  </div>
+  <div class="page-body">
+    <div class="card">
+      <div class="cf-preview">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.83 0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.21.89 2.37 1 2.53.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z"/></svg>
+      </div>
+      <h3 data-i18n="cfTitle">زر واتساب العائم</h3>
+      <p data-i18n="cfDesc">عند إجراء أو استقبال مكالمة، يظهر زر واتساب صغير فوق التطبيقات لمراسلة الرقم مباشرة. اسحبه لتحريكه، اضغطه لفتح واتساب، واضغطه مطولًا لإخفائه لهذه المكالمة. يختفي تلقائيًا عند انتهاء المكالمة.</p>
+      <div class="set-row">
+        <span class="set-label" data-i18n="cfToggle">تفعيل الزر العائم</span>
+        <button class="switch" id="cfSwitch" role="switch" aria-checked="false" aria-label="تفعيل الزر العائم" data-i18n-aria="cfToggle"></button>
+      </div>
+      <p class="cf-status" id="cfStatus"></p>
+      <div id="cfPerms">
+        <div class="perm-row">
+          <span class="perm-name" data-i18n="cfPermPhone">حالة الهاتف ورقم المتصل</span>
+          <span class="perm-state" id="stPhone"></span>
+          <button class="perm-btn" id="grantPhone" data-i18n="cfGrant">منح الأذونات</button>
+        </div>
+        <div class="perm-row">
+          <span class="perm-name" data-i18n="cfPermLog">قراءة سجل المكالمات (لالتقاط رقم المكالمة الصادرة)</span>
+          <span class="perm-state" id="stLog"></span>
+          <button class="perm-btn" id="grantLog" data-i18n="cfGrant">منح الأذونات</button>
+        </div>
+        <div class="perm-row">
+          <span class="perm-name" data-i18n="cfPermOverlay">الظهور فوق التطبيقات</span>
+          <span class="perm-state" id="stOverlay"></span>
+          <button class="perm-btn" id="grantOverlay" data-i18n="cfOverlayGrant">فتح إعدادات الظهور</button>
+        </div>
+      </div>
+      <p class="cf-note" data-i18n="cfPrivacy">🔒 الرقم يُستخدم لفتح واتساب فقط — لا يُخزَّن ولا يُرسل لأي خادم.</p>
+      <p class="cf-note" id="cfWebNote" style="display:none" data-i18n="cfWebOnly">هذه الميزة متاحة في تطبيق أندرويد فقط</p>
+    </div>
+  </div>
+</div>
+
 <div class="snackbar" id="snackbar"></div>
 
 <script>
@@ -509,6 +575,7 @@ function updateFromCode(preferIso){
   if(c){current=c;$('tileFlag').textContent=c.flag;$('tileName').textContent=cname(c);$('tileDial').textContent='+'+c.dial}
   else if(code){current={iso:null,name:'',dial:code,flag:'🌍'};$('tileFlag').textContent='🌍';$('tileName').textContent=Lang.t('customCode');$('tileDial').textContent='+'+code}
   else{current=null;$('tileFlag').textContent='🌍';$('tileName').textContent=Lang.t('chooseOrEnter');$('tileDial').textContent=''}
+  if(bridge&&bridge.setDialCode)bridge.setDialCode(code);
 }
 $('dialCode').addEventListener('input',()=>{updateFromCode();store('wd_code',$('dialCode').value);store('wd_iso',current&&current.iso||'')});
 
@@ -529,6 +596,7 @@ $('menuInstall').addEventListener('click',()=>{closeDrawer();downloadApk()});
 $('menuAbout').addEventListener('click',()=>{closeDrawer();showPage($('aboutPage'))});
 $('menuPrivacy').addEventListener('click',()=>{closeDrawer();showPage($('privacyPage'))});
 $('menuFaq').addEventListener('click',()=>{closeDrawer();showPage($('faqPage'))});
+$('menuSettings').addEventListener('click',()=>{closeDrawer();cfRender();showPage($('settingsPage'))});
 $('menuContact').addEventListener('click',()=>{closeDrawer();openExt(CONTACT_URL)});
 $('aboutContact').addEventListener('click',()=>openExt(CONTACT_URL));
 $('menuShare').addEventListener('click',()=>{closeDrawer();shareApp()});
@@ -739,6 +807,51 @@ function switchTab(tab){
 $('navCompose').addEventListener('click',()=>switchTab('compose'));
 $('navCalls').addEventListener('click',()=>switchTab('calls'));
 
+/* ===== الإعدادات: زر واتساب العائم ===== */
+let pendingRuntime=false,pendingOverlay=false;
+function cfStatusObj(){
+  if(!bridge||!bridge.getCallFloatStatus)return null;
+  try{return JSON.parse(bridge.getCallFloatStatus())}catch(e){return null}
+}
+function cfRender(){
+  const s=cfStatusObj();
+  const web=!s;
+  $('cfWebNote').style.display=web?'block':'none';
+  $('cfPerms').style.display=web?'none':'block';
+  $('cfSwitch').style.display=web?'none':'';
+  if(web){$('cfStatus').textContent=Lang.t('cfWebOnly');return}
+  $('cfSwitch').classList.toggle('on',!!s.enabled);
+  $('cfSwitch').setAttribute('aria-checked',s.enabled?'true':'false');
+  const set=(id,ok,btn)=>{const el=$(id);el.textContent=Lang.t(ok?'granted':'notGranted');el.className='perm-state '+(ok?'ok':'no');$(btn).style.display=ok?'none':''};
+  set('stPhone',s.phone,'grantPhone');
+  set('stLog',s.log,'grantLog');
+  set('stOverlay',s.overlay,'grantOverlay');
+  $('cfStatus').textContent=Lang.t(!s.enabled?'cfStatusOff':(s.phone&&s.overlay?'cfStatusOn':'cfStatusMissing'));
+}
+function cfEnableNow(){bridge.setCallFloatEnabled(true);cfRender();snack(Lang.t('cfEnabled'),'ok')}
+function cfRevert(){
+  pendingRuntime=false;pendingOverlay=false;
+  bridge.setCallFloatEnabled(false);cfRender();snack(Lang.t('cfDenied'),'err');
+}
+function cfTryContinue(){
+  const s=cfStatusObj();if(!s)return;
+  if(!s.phone||!s.log){cfRevert();return}
+  if(!s.overlay){pendingOverlay=true;bridge.requestOverlayPermission();return}
+  pendingRuntime=false;pendingOverlay=false;cfEnableNow();
+}
+$('cfSwitch').addEventListener('click',()=>{
+  const s=cfStatusObj();if(!s)return;
+  if(s.enabled){bridge.setCallFloatEnabled(false);cfRender();snack(Lang.t('cfDisabled'));return}
+  if(!s.phone||!s.log){pendingRuntime=true;bridge.requestCallFloatPermissions();return}
+  if(!s.overlay){pendingOverlay=true;bridge.requestOverlayPermission();return}
+  cfEnableNow();
+});
+$('grantPhone').addEventListener('click',()=>{if(bridge)bridge.requestCallFloatPermissions()});
+$('grantLog').addEventListener('click',()=>{if(bridge)bridge.requestCallFloatPermissions()});
+$('grantOverlay').addEventListener('click',()=>{if(bridge)bridge.requestOverlayPermission()});
+window.onCallFloatPermissionResult=()=>{cfRender();if(pendingRuntime){pendingRuntime=false;cfTryContinue()}};
+window.onAppResume=()=>{cfRender();if(pendingOverlay){pendingOverlay=false;const s=cfStatusObj();if(s&&s.overlay&&s.phone&&s.log)cfEnableNow();else cfRevert()}};
+
 /* ===== تبديل اللغة: إعادة رسم الأجزاء الديناميكية ===== */
 function refreshLangUI(){
   rebuildSort();rebuildFmt();
@@ -754,6 +867,7 @@ function refreshLangUI(){
   if(callsLoaded)renderCalls();
   else if($('viewCalls').classList.contains('active'))loadCalls();
   $('appTitle').textContent=Lang.t($('viewCalls').classList.contains('active')?'callsTitle':'appName');
+  cfRender();
 }
 document.addEventListener('langchange',refreshLangUI);
 
