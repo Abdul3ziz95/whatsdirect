@@ -1,5 +1,5 @@
-/* ===== واتس مباشر — Service Worker v6 ===== */
-const CACHE = 'whatsdirect-v6';
+/* ===== واتس مباشر — Service Worker v7 ===== */
+const CACHE = 'whatsdirect-v7';
 
 /* الأصول الأساسية: تُخزَّن عند التثبيت (لا يفشل التثبيت إن نقص ملف اختياري) */
 const CORE = [
