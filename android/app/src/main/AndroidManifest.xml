@@ -3,11 +3,9 @@
 
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- ميزة زر واتساب العائم -->
+    <!-- ميزة المراسلة السريعة عبر الإشعارات -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <queries>
         <intent>
@@ -38,6 +36,14 @@
             </intent-filter>
         </activity>
 
+        <!-- نشاط خفي لفتح واتساب من الإشعار (بلا واجهة) -->
+        <activity
+            android:name=".QuickMsgActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <!-- مراقب حالة المكالمات -->
         <receiver
             android:name=".CallReceiver"
@@ -46,16 +52,6 @@
                 <action android:name="android.intent.action.PHONE_STATE" />
             </intent-filter>
         </receiver>
-
-        <!-- خدمة الزر العائم (تعمل أثناء المكالمة فقط) -->
-        <service
-            android:name=".CallFloatService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FSM_SUBTYPE"
-                android:value="floating_whatsapp_button_during_calls" />
-        </service>
 
     </application>
 </manifest>
