@@ -57,7 +57,9 @@ object CallFloatPrefs {
         ContextCompat.checkSelfPermission(c, android.Manifest.permission.READ_CALL_LOG) ==
             PackageManager.PERMISSION_GRANTED
 
-    fun canOverlay(c: Context): Boolean = Settings.canDrawOverlays(c)
+    // قبل أندرويد 6 يُمنح إذن الظهور فوق التطبيقات تلقائيًا عند التثبيت
+    fun canOverlay(c: Context): Boolean =
+        if (Build.VERSION.SDK_INT >= 23) Settings.canDrawOverlays(c) else true
 
     fun ready(c: Context): Boolean = enabled(c) && hasPhone(c) && canOverlay(c)
 }
