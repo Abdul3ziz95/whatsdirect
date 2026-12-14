@@ -206,11 +206,29 @@ textarea:focus{outline:none;border-color:var(--primary)}
 .install-banner button{background:#fff;color:var(--darkest);border:none;padding:7px 14px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
 .install-banner .x{background:none;color:#fff;font-size:19px;padding:2px 6px}
 
-/* ===== الإعدادات: زر واتساب العائم ===== */
-.cf-preview{width:64px;height:64px;border-radius:50%;margin:6px auto 14px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
-  box-shadow:0 8px 22px rgba(37,211,102,.4);animation:cfFloat 2.6s ease-in-out infinite}
-@keyframes cfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* ===== الإعدادات: المراسلة السريعة ===== */
+.qm-stage{position:relative;border-radius:18px;padding:18px 14px 16px;margin:6px 0 14px;overflow:hidden;
+  background:linear-gradient(160deg,var(--darkest) 0%,var(--primary-dark) 70%,#0e9f6e 100%)}
+.qm-stage::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(240px 130px at 82% -12%,rgba(255,255,255,.2),transparent 70%)}
+.qm-notif{position:relative;display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:14px;padding:12px;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);max-width:340px;margin:0 auto;
+  animation:qmDrop .55s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes qmDrop{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
+.qm-ic{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  display:flex;align-items:center;justify-content:center}
+.qm-tx{flex:1;min-width:0}
+.qm-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;color:var(--text2);font-weight:700}
+.qm-title{font-size:13px;font-weight:800;color:var(--text);margin-top:2px}
+.qm-body{font-size:11.5px;color:var(--text2);line-height:1.6;margin-top:1px}
+.qm-num{direction:ltr;unicode-bidi:embed;font-weight:700;color:var(--primary-dark)}
+.qm-iconwrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px}
+.qm-appicon{position:relative;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#43C94F,#0A6A56);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.qm-dot{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:var(--danger);
+  border:2.5px solid var(--card);animation:qmPulse 2s ease-out infinite}
+@keyframes qmPulse{0%{box-shadow:0 0 0 0 rgba(234,0,56,.5)}70%{box-shadow:0 0 0 9px rgba(234,0,56,0)}100%{box-shadow:0 0 0 0 rgba(234,0,56,0)}}
+.qm-iconlabel{font-size:11px;font-weight:700;color:#fff;opacity:.95}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--border)}
 .set-label{font-weight:800;font-size:14.5px}
 .switch{position:relative;width:48px;height:27px;border-radius:14px;border:none;background:var(--border);cursor:pointer;transition:background .2s;flex-shrink:0}
@@ -463,14 +481,33 @@ html[data-lang=en] .country-tile svg,html[data-lang=en] [data-back] svg{transfor
   </div>
   <div class="page-body">
     <div class="card">
-      <div class="cf-preview">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.83 0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.21.89 2.37 1 2.53.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z"/></svg>
+      <div class="qm-stage" id="qmStage">
+        <div class="qm-notif" id="qmNotif">
+          <div class="qm-ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.83 0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.21.89 2.37 1 2.53.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z"/></svg>
+          </div>
+          <div class="qm-tx">
+            <div class="qm-top"><span data-i18n="appName">واتس مباشر</span><span id="qmTime">الآن</span></div>
+            <div class="qm-title" data-i18n="cfPreviewTitle">مراسلة سريعة</div>
+            <div class="qm-body"><span class="qm-num">+966 5X XXX XXXX</span> — <span data-i18n="cfPreviewBody">اضغط لفتح واتساب بالرقم فورًا</span></div>
+          </div>
+        </div>
+        <div class="qm-iconwrap">
+          <div class="qm-appicon">
+            <svg width="30" height="30" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="36" stroke="#fff" stroke-width="6"/>
+              <path d="M80 20 L16 44 L46 56 L42 82 L58 62 Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" transform="translate(50 50) scale(.72) translate(-50 -50)"/>
+            </svg>
+            <span class="qm-dot"></span>
+          </div>
+          <span class="qm-iconlabel" data-i18n="appName">واتس مباشر</span>
+        </div>
       </div>
-      <h3 data-i18n="cfTitle">زر واتساب العائم</h3>
-      <p data-i18n="cfDesc">عند إجراء أو استقبال مكالمة، يظهر زر واتساب صغير فوق التطبيقات لمراسلة الرقم مباشرة. اسحبه لتحريكه، اضغطه لفتح واتساب، واضغطه مطولًا لإخفائه لهذه المكالمة. يختفي تلقائيًا عند انتهاء المكالمة.</p>
+      <h3 data-i18n="cfTitle">المراسلة السريعة</h3>
+      <p data-i18n="cfDesc">عند إجراء أو استقبال مكالمة، يظهر إشعار «مراسلة سريعة» في ستار الإشعارات مع رقم الطرف الآخر، وتظهر علامة على أيقونة التطبيق. اضغط الإشعار لفتح واتساب بالرقم فورًا — يختفي الإشعار والعلامة عند الضغط عليه أو عند فتح التطبيق.</p>
       <div class="set-row">
-        <span class="set-label" data-i18n="cfToggle">تفعيل الزر العائم</span>
-        <button class="switch" id="cfSwitch" role="switch" aria-checked="false" aria-label="تفعيل الزر العائم" data-i18n-aria="cfToggle"></button>
+        <span class="set-label" data-i18n="cfToggle">تفعيل المراسلة السريعة</span>
+        <button class="switch" id="cfSwitch" role="switch" aria-checked="false" aria-label="تفعيل المراسلة السريعة" data-i18n-aria="cfToggle"></button>
       </div>
       <p class="cf-status" id="cfStatus"></p>
       <div id="cfPerms">
@@ -485,11 +522,12 @@ html[data-lang=en] .country-tile svg,html[data-lang=en] [data-back] svg{transfor
           <button class="perm-btn" id="grantLog" data-i18n="cfGrant">منح الأذونات</button>
         </div>
         <div class="perm-row">
-          <span class="perm-name" data-i18n="cfPermOverlay">الظهور فوق التطبيقات</span>
-          <span class="perm-state" id="stOverlay"></span>
-          <button class="perm-btn" id="grantOverlay" data-i18n="cfOverlayGrant">فتح إعدادات الظهور</button>
+          <span class="perm-name" data-i18n="cfPermNotif">الإشعارات</span>
+          <span class="perm-state" id="stNotif"></span>
+          <button class="perm-btn" id="grantNotif" data-i18n="cfGrant">منح الأذونات</button>
         </div>
       </div>
+      <p class="cf-note" data-i18n="cfBadgeNote">تظهر علامة على أيقونة التطبيق حتى تفتح الإشعار أو التطبيق.</p>
       <p class="cf-note" data-i18n="cfPrivacy">🔒 الرقم يُستخدم لفتح واتساب فقط — لا يُخزَّن ولا يُرسل لأي خادم.</p>
       <p class="cf-note" id="cfWebNote" style="display:none" data-i18n="cfWebOnly">هذه الميزة متاحة في تطبيق أندرويد فقط</p>
     </div>
@@ -596,7 +634,10 @@ $('menuInstall').addEventListener('click',()=>{closeDrawer();downloadApk()});
 $('menuAbout').addEventListener('click',()=>{closeDrawer();showPage($('aboutPage'))});
 $('menuPrivacy').addEventListener('click',()=>{closeDrawer();showPage($('privacyPage'))});
 $('menuFaq').addEventListener('click',()=>{closeDrawer();showPage($('faqPage'))});
-$('menuSettings').addEventListener('click',()=>{closeDrawer();cfRender();showPage($('settingsPage'))});
+$('menuSettings').addEventListener('click',()=>{
+  closeDrawer();cfRender();showPage($('settingsPage'));
+  const n=$('qmNotif');n.style.animation='none';void n.offsetWidth;n.style.animation='';
+});
 $('menuContact').addEventListener('click',()=>{closeDrawer();openExt(CONTACT_URL)});
 $('aboutContact').addEventListener('click',()=>openExt(CONTACT_URL));
 $('menuShare').addEventListener('click',()=>{closeDrawer();shareApp()});
@@ -807,8 +848,8 @@ function switchTab(tab){
 $('navCompose').addEventListener('click',()=>switchTab('compose'));
 $('navCalls').addEventListener('click',()=>switchTab('calls'));
 
-/* ===== الإعدادات: زر واتساب العائم ===== */
-let pendingRuntime=false,pendingOverlay=false;
+/* ===== الإعدادات: المراسلة السريعة ===== */
+let pendingRuntime=false;
 function cfStatusObj(){
   if(!bridge||!bridge.getCallFloatStatus)return null;
   try{return JSON.parse(bridge.getCallFloatStatus())}catch(e){return null}
@@ -819,38 +860,35 @@ function cfRender(){
   $('cfWebNote').style.display=web?'block':'none';
   $('cfPerms').style.display=web?'none':'block';
   $('cfSwitch').style.display=web?'none':'';
+  $('qmStage').style.display=web?'none':'';
   if(web){$('cfStatus').textContent=Lang.t('cfWebOnly');return}
   $('cfSwitch').classList.toggle('on',!!s.enabled);
   $('cfSwitch').setAttribute('aria-checked',s.enabled?'true':'false');
   const set=(id,ok,btn)=>{const el=$(id);el.textContent=Lang.t(ok?'granted':'notGranted');el.className='perm-state '+(ok?'ok':'no');$(btn).style.display=ok?'none':''};
   set('stPhone',s.phone,'grantPhone');
   set('stLog',s.log,'grantLog');
-  set('stOverlay',s.overlay,'grantOverlay');
-  $('cfStatus').textContent=Lang.t(!s.enabled?'cfStatusOff':(s.phone&&s.overlay?'cfStatusOn':'cfStatusMissing'));
+  set('stNotif',s.notif,'grantNotif');
+  $('cfStatus').textContent=Lang.t(!s.enabled?'cfStatusOff':(s.phone&&s.log&&s.notif?'cfStatusOn':'cfStatusMissing'));
 }
 function cfEnableNow(){bridge.setCallFloatEnabled(true);cfRender();snack(Lang.t('cfEnabled'),'ok')}
 function cfRevert(){
-  pendingRuntime=false;pendingOverlay=false;
+  pendingRuntime=false;
   bridge.setCallFloatEnabled(false);cfRender();snack(Lang.t('cfDenied'),'err');
-}
-function cfTryContinue(){
-  const s=cfStatusObj();if(!s)return;
-  if(!s.phone||!s.log){cfRevert();return}
-  if(!s.overlay){pendingOverlay=true;bridge.requestOverlayPermission();return}
-  pendingRuntime=false;pendingOverlay=false;cfEnableNow();
 }
 $('cfSwitch').addEventListener('click',()=>{
   const s=cfStatusObj();if(!s)return;
   if(s.enabled){bridge.setCallFloatEnabled(false);cfRender();snack(Lang.t('cfDisabled'));return}
-  if(!s.phone||!s.log){pendingRuntime=true;bridge.requestCallFloatPermissions();return}
-  if(!s.overlay){pendingOverlay=true;bridge.requestOverlayPermission();return}
+  if(!s.phone||!s.log||!s.notif){pendingRuntime=true;bridge.requestCallFloatPermissions();return}
   cfEnableNow();
 });
 $('grantPhone').addEventListener('click',()=>{if(bridge)bridge.requestCallFloatPermissions()});
 $('grantLog').addEventListener('click',()=>{if(bridge)bridge.requestCallFloatPermissions()});
-$('grantOverlay').addEventListener('click',()=>{if(bridge)bridge.requestOverlayPermission()});
-window.onCallFloatPermissionResult=()=>{cfRender();if(pendingRuntime){pendingRuntime=false;cfTryContinue()}};
-window.onAppResume=()=>{cfRender();if(pendingOverlay){pendingOverlay=false;const s=cfStatusObj();if(s&&s.overlay&&s.phone&&s.log)cfEnableNow();else cfRevert()}};
+$('grantNotif').addEventListener('click',()=>{if(bridge)bridge.requestCallFloatPermissions()});
+window.onCallFloatPermissionResult=()=>{
+  cfRender();
+  if(pendingRuntime){pendingRuntime=false;const s=cfStatusObj();if(s&&s.phone&&s.log&&s.notif)cfEnableNow();else cfRevert()}
+};
+window.onAppResume=()=>{cfRender()};
 
 /* ===== تبديل اللغة: إعادة رسم الأجزاء الديناميكية ===== */
 function refreshLangUI(){
@@ -859,6 +897,8 @@ function refreshLangUI(){
   $('aboutVer').textContent=Lang.t('version',{v:Lang.version});
   $('langLabel').textContent=Lang.t('langToggle');
   $('langBadge').textContent=Lang.otherBadge();
+  $('qmTime').textContent=Lang.get()==='en'?'now':'الآن';
+  if(bridge&&bridge.setAppLang)bridge.setAppLang(Lang.get());
   updateFromCode(current&&current.iso);
   const msg=$('message'),other=Lang.get()==='en'?'السلام عليكم':'Hello';
   if(msg.value.trim()===''||msg.value===other)msg.value=Lang.defaultMessage();
