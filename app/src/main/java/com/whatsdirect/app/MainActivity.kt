@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.CallLog
 import android.provider.Settings
@@ -27,6 +28,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var web: WebView
     private val PERM_REQ = 7001
+    private val PERM_FLOAT = 7003
 
     // الرابط العام للتطبيق — يُستخدم عند المشاركة من داخل APK
     private val PUBLIC_URL = "https://abdul3ziz95.github.io/whatsdirect/"
@@ -66,6 +68,13 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // تحديث حالة مفتاح الميزة بعد العودة من شاشة إعدادات الظهور فوق التطبيقات
+        if (::web.isInitialized)
+            web.evaluateJavascript("window.onAppResume && window.onAppResume()", null)
     }
 
     private fun hasPerm(): Boolean =
@@ -118,6 +127,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun notifyCallFloatPerms() {
+        val json = JSONObject()
+            .put("phone", CallFloatPrefs.hasPhone(this))
+            .put("log", CallFloatPrefs.hasLog(this))
+            .put("overlay", CallFloatPrefs.canOverlay(this))
+        web.evaluateJavascript(
+            "window.onCallFloatPermissionResult && window.onCallFloatPermissionResult($json)", null
+        )
+    }
+
     inner class Bridge {
         @JavascriptInterface
         fun hasCallLogPermission(): Boolean = hasPerm()
@@ -168,6 +187,61 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+
+        /* ===== زر واتساب العائم ===== */
+        @JavascriptInterface
+        fun getCallFloatStatus(): String = JSONObject()
+            .put("enabled", CallFloatPrefs.enabled(this@MainActivity))
+            .put("phone", CallFloatPrefs.hasPhone(this@MainActivity))
+            .put("log", CallFloatPrefs.hasLog(this@MainActivity))
+            .put("overlay", CallFloatPrefs.canOverlay(this@MainActivity))
+            .toString()
+
+        @JavascriptInterface
+        fun setCallFloatEnabled(v: Boolean) {
+            CallFloatPrefs.setEnabled(this@MainActivity, v)
+        }
+
+        @JavascriptInterface
+        fun requestCallFloatPermissions() {
+            runOnUiThread {
+                val need = mutableListOf<String>()
+                if (!CallFloatPrefs.hasPhone(this@MainActivity))
+                    need.add(android.Manifest.permission.READ_PHONE_STATE)
+                if (!CallFloatPrefs.hasLog(this@MainActivity))
+                    need.add(android.Manifest.permission.READ_CALL_LOG)
+                if (need.isEmpty()) { notifyCallFloatPerms(); return@runOnUiThread }
+                ActivityCompat.requestPermissions(
+                    this@MainActivity, need.toTypedArray(), PERM_FLOAT
+                )
+            }
+        }
+
+        @JavascriptInterface
+        fun requestOverlayPermission() {
+            if (Build.VERSION.SDK_INT < 23) return // ممنوح تلقائيًا قبل أندرويد 6
+            runOnUiThread {
+                try {
+                    startActivity(Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:$packageName")
+                    ))
+                } catch (e: Exception) {
+                    try {
+                        startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
+                    } catch (e2: Exception) {}
+                }
+            }
+        }
+
+        // حفظ مفتاح الدولة لاستخدامه في تطبيع أرقام المكالمات المحلية
+        @JavascriptInterface
+        fun setDialCode(code: String?) {
+            val d = (code ?: "").replace(Regex("\\D"), "")
+            if (d.isNotEmpty())
+                CallFloatPrefs.prefs(this@MainActivity)
+                    .edit().putString(CallFloatPrefs.KEY_DIAL, d).apply()
+        }
     }
 
     override fun onRequestPermissionsResult(rc: Int, perms: Array<out String>, results: IntArray) {
@@ -177,6 +251,8 @@ class MainActivity : AppCompatActivity() {
             web.evaluateJavascript(
                 "window.onCallLogPermissionResult && window.onCallLogPermissionResult($ok)", null
             )
+        } else if (rc == PERM_FLOAT) {
+            notifyCallFloatPerms()
         }
     }
 }
